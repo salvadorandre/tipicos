@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import TextileImage from './TextileImage.astro';
 import PhotoCredit from './PhotoCredit.astro';
+import EditorialIcon from './EditorialIcon.astro';
 import { formatQuetzales } from '../utils/price';
 interface Props { product: CollectionEntry<'products'> }
 const { product } = Astro.props;
@@ -14,7 +15,7 @@ const p = product.data;
   </a>
   <div class="flex flex-col gap-2 p-4">
     <p class="text-[11px] font-bold tracking-wider text-berenjena/75 uppercase">{p.category}</p>
-    <h3 class="font-display text-2xl leading-tight font-bold"><a href={`/catalogo/${product.id}`}>{p.name}</a></h3>
+    <h3 class="font-display text-2xl leading-tight font-bold">{p.name}</h3>
     {p.includes.length > 0 && <ul class="flex flex-wrap gap-1.5" aria-label="Piezas del conjunto">{p.includes.map(piece => <li class="rounded-full border border-linea bg-telar/50 px-2 py-0.5 text-[11px] text-berenjena">{piece}</li>)}</ul>}
     {p.sizes.length > 0 && <p class="text-xs text-tierra">Tallas: {p.sizes.join(' · ')}</p>}
     <div class="mt-2 flex flex-wrap items-end justify-between gap-2 border-t border-linea pt-3">
@@ -22,7 +23,7 @@ const p = product.data;
         {p.price !== undefined && <p class="text-lg leading-tight font-extrabold text-berenjena">{formatQuetzales(p.price)}</p>}
         <p class="text-xs text-tierra">{p.reference ? (p.price === undefined ? 'Referencia · no está a la venta' : 'Importe ilustrativo · no está a la venta') : p.price === undefined ? 'Precio por confirmar' : p.available === undefined ? 'Disponibilidad por confirmar' : p.available ? 'Disponible' : 'No disponible'}</p>
       </div>
-      <a class="text-link text-xs" href={`/catalogo/${product.id}`} aria-label={`Detalle: ${p.name}`}>Detalle <span aria-hidden="true">→</span></a>
+      <a class="text-link inline-flex min-h-11 min-w-11 items-center gap-1.5 text-xs" href={`/catalogo/${product.id}`} aria-label={`Detalle: ${p.name}`}>Detalle <EditorialIcon name="arrow" class="size-4 shrink-0" /></a>
     </div>
     {p.images[0].credit && <PhotoCredit credit={p.images[0].credit} />}
   </div>

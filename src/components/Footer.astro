@@ -15,7 +15,7 @@ import GuardaTextil from './GuardaTextil.astro';
     <nav class="md:col-span-3" aria-label="Navegación del pie de página">
       <h2 class="mb-3 font-sans text-xs font-bold tracking-[.18em] uppercase">Navegación</h2>
       <ul>
-        {navigation.map(link => <li><a class="inline-flex min-h-11 items-center rounded-sm text-sm transition-colors hover:text-[#ffd6e7] focus-visible:outline-marfil motion-reduce:transition-none" href={link.href}>{link.label}</a></li>)}
+        {navigation.map(link => <li><a class="inline-flex min-h-11 min-w-11 items-center rounded-sm text-sm transition-colors hover:text-[#ffd6e7] focus-visible:outline-marfil motion-reduce:transition-none" href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
     <section class="min-w-0 md:col-span-4" aria-labelledby="footer-contacto">

@@ -4,6 +4,7 @@ import { navigation as links, site } from '../config/site';
 import FondoTipico from '../components/FondoTipico.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import Footer from '../components/Footer.astro';
+import MobileMenu from '../components/MobileMenu.astro';
 import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -28,7 +29,7 @@ const isActive = (href: string) => href === path || (href !== '/' && path.starts
   <header class="sticky top-0 z-40 border-b border-linea bg-marfil/90 backdrop-blur-md"><div class="marco-editorial flex min-h-19 items-center justify-between gap-4">
     <BrandLogo />
     <nav aria-label="Navegación principal" class="hidden items-center gap-6 text-sm lg:flex">{links.map(link => <a class="border-b border-transparent py-2 hover:border-fucsia/60 hover:no-underline aria-[current=page]:border-fucsia aria-[current=page]:text-fucsia" href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav>
-    <details class="relative lg:hidden" data-mobile-nav><summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-sm font-bold [&::-webkit-details-marker]:hidden">Menú <span aria-hidden="true">☰</span></summary><nav class="absolute top-full right-0 w-52 border border-linea bg-marfil p-2 motion-safe:animate-menu-enter" aria-label="Navegación móvil">{links.map(link => <a class="flex min-h-11 items-center px-3 text-sm aria-[current=page]:font-bold aria-[current=page]:text-fucsia" href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav></details>
+    <MobileMenu path={path} />
   </div></header>
   <main id="contenido" class="relative isolate scroll-mt-24" tabindex="-1"><FondoTipico /><slot /></main>
   <Footer />
@@ -36,14 +37,4 @@ const isActive = (href: string) => href === path || (href !== '/' && path.starts
 </html>
 <script>
   import '../scripts/editorial-motion';
-  document.addEventListener('astro:page-load', () => {
-    const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
-    menu?.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
-    });
-    menu?.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
-  });
 </script>

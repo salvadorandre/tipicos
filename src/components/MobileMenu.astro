@@ -1,0 +1,53 @@
+---
+import { contactChannels, navigation, site } from '../config/site';
+import EditorialIcon from './EditorialIcon.astro';
+import GuardaTextil from './GuardaTextil.astro';
+interface Props { path: string }
+const { path } = Astro.props;
+const whatsapp = contactChannels.find(channel => channel.kind === 'whatsapp')!;
+const stagger = ['[--menu-delay:30ms]', '[--menu-delay:65ms]', '[--menu-delay:100ms]', '[--menu-delay:135ms]', '[--menu-delay:170ms]'];
+---
+<button type="button" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-trigger class="group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-full border border-berenjena/25 bg-marfil px-3 text-xs font-bold tracking-wide text-berenjena lg:hidden">
+  <span class="group-aria-expanded:hidden">Menú</span><span class="hidden group-aria-expanded:inline">Cerrar</span>
+  <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path class="origin-center transition-transform duration-250 group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45 motion-reduce:transition-none" d="M4 8h16"/>
+    <path class="origin-center transition-transform duration-250 group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45 motion-reduce:transition-none" d="M4 16h16"/>
+  </svg>
+</button>
+<div id="mobile-menu" popover="auto" class="mobile-curtain fixed inset-x-0 top-[calc(4.75rem+6px)] bottom-auto mx-auto mt-0 max-h-[calc(100dvh-5.75rem)] w-[calc(100%-1.5rem)] max-w-md overscroll-contain rounded-2xl border border-berenjena/20 bg-marfil/98 p-0 text-carbon shadow-xl shadow-berenjena/15 backdrop-blur-lg lg:hidden">
+  <div class="p-4 sm:p-6">
+    <GuardaTextil />
+    <p class="eyebrow mt-3 mb-2">Típicos Victoria's</p>
+    <nav aria-label="Navegación móvil">
+      <ul class="divide-y divide-linea/85">
+        {navigation.map((link, index) => {
+          const active = link.href === path || (link.href !== '/' && path.startsWith(`${link.href}/`));
+          return <li class:list={['mobile-curtain-item', stagger[index]]}>
+            <a class="flex min-h-11 items-center justify-between gap-4 rounded-sm px-1 py-1.5 font-display text-[1.7rem] leading-none font-medium text-berenjena hover:text-fucsia hover:no-underline aria-[current=page]:font-bold aria-[current=page]:text-fucsia" href={link.href} aria-current={active ? 'page' : undefined}>
+              {link.label}{active ? <EditorialIcon name="diamond" class="size-4 shrink-0" /> : <EditorialIcon name="arrow" class="size-4 shrink-0 text-berenjena/55" />}
+            </a>
+          </li>;
+        })}
+      </ul>
+    </nav>
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 border-t border-linea pt-3">
+      <a class="button rounded-lg px-3" href={whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp: ${whatsapp.value}`}><EditorialIcon name="whatsapp" class="size-4 shrink-0" />{whatsapp.value}</a>
+      <a class="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-xs font-bold text-berenjena hover:text-fucsia" href={site.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook: ${site.name}`}><EditorialIcon name="facebook" class="size-4 shrink-0" />Facebook</a>
+    </div>
+    <div class="mt-2"><GuardaTextil /></div>
+  </div>
+</div>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const panel = document.querySelector<HTMLElement>('#mobile-menu');
+    const trigger = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
+    if (!panel || !trigger) return;
+
+    panel.addEventListener('toggle', () => {
+      trigger.setAttribute('aria-expanded', String(panel.matches(':popover-open')));
+    });
+    panel.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a') && panel.matches(':popover-open')) panel.hidePopover();
+    });
+  });
+</script>

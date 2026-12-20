@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EditorialEmpty from '../../components/EditorialEmpty.astro';
+import EditorialIcon from '../../components/EditorialIcon.astro';
 import { getCollection } from 'astro:content';
 const products = await getCollection('products', ({data}) => data.published);
 const categories = [...new Set(products.map(p => p.data.category))].sort();
@@ -16,21 +17,21 @@ const categoryOptions = [...new Set([...categories, 'Trajes completos', 'Huipile
       <form id="filters" class="mb-8 grid grid-cols-1 items-end gap-4 rounded-xl border border-berenjena/15 bg-white/80 p-4 shadow-xs backdrop-blur-xs sm:grid-cols-2 sm:p-5 lg:grid-cols-12" aria-label="Filtrar catálogo">
         <label class="catalog-field lg:col-span-4">Buscar
           <span class="relative block">
-            <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-tierra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/></svg>
+            <EditorialIcon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-tierra" />
             <input class="catalog-control pl-9" name="search" type="search" placeholder="Ej. huipil, corte…" />
           </span>
         </label>
-        <label class="catalog-field lg:col-span-3">Categoría<select class="catalog-control" name="category"><option value="">Todas</option>{categoryOptions.map(v => <option value={v}>{v}</option>)}</select></label>
-        <label class="catalog-field lg:col-span-3">Disponibilidad<select class="catalog-control" name="availability"><option value="">Todas</option><option value="available">Disponible</option><option value="unavailable">No disponible</option><option value="unknown">Por confirmar</option><option value="reference">Referencias</option></select></label>
+        <label class="catalog-field lg:col-span-3">Categoría<select class="catalog-control catalog-select" name="category"><option value="">Todas</option>{categoryOptions.map(v => <option value={v}>{v}</option>)}</select></label>
+        <label class="catalog-field lg:col-span-3">Disponibilidad<select class="catalog-control catalog-select" name="availability"><option value="">Todas</option><option value="available">Disponible</option><option value="unavailable">No disponible</option><option value="unknown">Por confirmar</option><option value="reference">Referencias</option></select></label>
         <div class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 lg:col-span-2 lg:flex-nowrap lg:gap-x-0">
           <label class="relative inline-flex min-h-11 cursor-pointer items-center">
             <input type="checkbox" name="featured" class="peer sr-only" />
-            <span class="inline-flex items-center gap-1 rounded-full border border-linea px-2 py-1.5 text-xs font-bold text-berenjena peer-checked:border-fucsia/45 peer-checked:bg-fucsia/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fucsia"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Destacados</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-linea px-2 py-1.5 text-xs font-bold text-berenjena peer-checked:border-fucsia/45 peer-checked:bg-fucsia/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fucsia"><EditorialIcon name="diamond" class="size-3 shrink-0" />Destacados</span>
           </label>
-          <button type="reset" class="min-h-11 cursor-pointer text-tierra hover:text-fucsia" aria-label="Limpiar filtros"><span class="rounded-full px-3 py-1.5 text-xs font-bold lg:px-1.5 xl:px-3">Limpiar</span></button>
+          <button type="reset" class="min-h-11 min-w-11 cursor-pointer text-tierra hover:text-fucsia" aria-label="Limpiar filtros"><span class="rounded-full px-3 py-1.5 text-xs font-bold lg:px-1.5 xl:px-3">Limpiar</span></button>
         </div>
-        {colors.length > 0 && <label class="catalog-field lg:col-span-3">Color<select class="catalog-control" name="color"><option value="">Todos</option>{colors.map(v => <option value={v}>{v}</option>)}</select></label>}
-        {sizes.length > 0 && <label class="catalog-field lg:col-span-3">Talla<select class="catalog-control" name="size"><option value="">Todas</option>{sizes.map(v => <option value={v}>{v}</option>)}</select></label>}
+        {colors.length > 0 && <label class="catalog-field lg:col-span-3">Color<select class="catalog-control catalog-select" name="color"><option value="">Todos</option>{colors.map(v => <option value={v}>{v}</option>)}</select></label>}
+        {sizes.length > 0 && <label class="catalog-field lg:col-span-3">Talla<select class="catalog-control catalog-select" name="size"><option value="">Todas</option>{sizes.map(v => <option value={v}>{v}</option>)}</select></label>}
       </form>
       <p id="filter-status" class="sr-only" role="status"></p>
       <p id="no-results" class="rounded-xl border border-linea bg-marfil p-6" hidden>No hay prendas en esta selección. Cambia los filtros para ampliar la búsqueda.</p>
