@@ -2,4 +2,4 @@
 interface Props { credit?: { author: string; source: string; license: string; terms: string } }
 const { credit } = Astro.props;
 ---
-{credit && <small class="block text-xs leading-5 text-tierra">Foto: <a class="underline" href={credit.source}>{credit.author} / Wikimedia Commons</a> · <a class="underline" href={credit.terms}>{credit.license}</a> · Encuadre adaptado</small>}
+{credit && <small class="flex flex-wrap items-center gap-x-1 text-xs leading-5 text-tierra">Foto: <a class="inline-flex min-h-11 items-center underline" href={credit.source}>{credit.author} / Wikimedia Commons</a> · <a class="inline-flex min-h-11 min-w-11 items-center underline" href={credit.terms}>{credit.license}</a> · Encuadre adaptado</small>}

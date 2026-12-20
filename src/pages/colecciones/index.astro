@@ -10,10 +10,10 @@ const collections = await getCollection('collections', ({data, id}) => data.publ
 <BaseLayout title="Colecciones" description="Selecciones de indumentaria y referencias textiles de Típicos Victoria's.">
   <section class="page-heading"><div class="container"><p class="eyebrow">CUADERNO TEXTIL</p><h1>Colecciones</h1><p>Del traje reunido a las tramas que componen cada pieza.</p></div></section>
   <section class="container section">
-    {collections.length ? <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
-      {collections.map(c => <article class="min-w-0 border border-linea bg-lienzo p-4 sm:p-6">
+    {collections.length ? <div class="grid grid-cols-1 items-start gap-14 md:grid-cols-2 md:gap-16">
+      {collections.map((c, index) => <article class:list={['min-w-0', index % 2 === 1 && 'md:mt-24']}>
         <a href={`/colecciones/${c.id}`} class="relative block overflow-hidden bg-algodon" aria-label={`Ver ${c.data.title}`}><TextileImage image={c.data.cover} class="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03] motion-reduce:transition-none" />{c.data.reference && <span class="hang-tag absolute top-3 left-3">Imagen de referencia</span>}</a>
-        <h2 class="mt-5"><a href={`/colecciones/${c.id}`}>{c.data.title}</a></h2><p class="my-3 text-sm">{c.data.description}</p><PhotoCredit credit={c.data.cover.credit} />
+        <h2 class="mt-6"><a class="inline-flex min-h-11 items-center" href={`/colecciones/${c.id}`}>{c.data.title}</a></h2><p class="my-3 max-w-md text-sm leading-7 text-tierra">{c.data.description}</p><PhotoCredit credit={c.data.cover.credit} />
       </article>)}
     </div> : <EditorialEmpty title="Cuaderno de temporada" description="Consulta en Facebook por las selecciones de prendas de Victoria's." />}
   </section>

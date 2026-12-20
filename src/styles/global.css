@@ -3,11 +3,11 @@
 @theme static {
   --color-marfil: #faf7f2;
   --color-telar: #f2eae0;
-  --color-carbon: #1c1917;
-  --color-berenjena: #4a153b;
+  --color-carbon: #181512;
+  --color-berenjena: #3d1030;
   --color-fucsia: #c2185b;
-  --color-jade: #1b6b5a;
-  --color-ocre: #d98a2b;
+  --color-jade: #1a5e4e;
+  --color-ocre: #c9822b;
   --color-tierra: #665c55;
   --color-linea: #d8c9bd;
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -23,7 +23,7 @@
 
 @utility bg-patron-tipico {
   background-color: var(--color-marfil);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%234a153b' opacity='.045'%3E%3Cpath d='M36 8h4v6h6v6h6v6h6v6h6v8h-6v6h-6v6h-6v6h-6v6h-8v-6h-6v-6h-6v-6h-6v-6H8v-8h6v-6h6v-6h6v-6h6V8zM36 24v24M24 36h24M0 5l5 5 5-5m52 62 5-5 5 5M1 0v72M71 0v72'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%233d1030' opacity='.035'%3E%3Cpath d='M36 8h4v6h6v6h6v6h6v6h6v8h-6v6h-6v6h-6v6h-6v6h-8v-6h-6v-6h-6v-6h-6v-6H8v-8h6v-6h6v-6h6v-6h6V8zM36 24v24M24 36h24M0 5l5 5 5-5m52 62 5-5 5 5M1 0v72M71 0v72'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @utility marco-editorial {
@@ -31,7 +31,7 @@
 }
 @utility tipografia-editorial {
   @apply font-sans leading-relaxed text-carbon;
-  & :where(h1,h2,h3) { @apply font-display font-medium leading-[1.08] tracking-tight; }
+  & :where(h1,h2,h3) { @apply font-display font-light leading-[1.08] tracking-tight; }
   & :where(h1) { @apply text-[clamp(2.8rem,6vw,6rem)]; }
   & :where(h2) { @apply text-[clamp(2rem,4vw,3.6rem)]; }
   & :where(h3) { @apply text-2xl; }
@@ -42,7 +42,7 @@
   & .container { @apply mx-auto w-[calc(100%-2rem)] max-w-[1240px] sm:w-[calc(100%-3rem)]; }
 }
 @utility editorial-heading {
-  @apply font-display text-[clamp(3.45rem,8vw,7.75rem)] leading-[.93] font-medium tracking-tight;
+  @apply font-display text-[clamp(3.45rem,8vw,7.75rem)] leading-[.97] font-light tracking-tight;
 }
 @utility eyebrow {
   @apply text-[.67rem] font-bold tracking-[.22em] text-berenjena uppercase;
@@ -51,13 +51,13 @@
   @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-berenjena bg-berenjena px-5 py-3 text-center text-sm font-bold text-marfil transition-colors duration-300 ease-out hover:border-fucsia hover:bg-fucsia hover:no-underline motion-reduce:transition-none;
 }
 @utility text-link {
-  @apply cursor-pointer text-sm font-bold text-berenjena underline decoration-fucsia/35 underline-offset-4 hover:text-fucsia;
+  @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center text-sm font-bold text-berenjena underline decoration-fucsia/35 underline-offset-4 hover:text-fucsia;
 }
 @utility section {
   @apply py-12 md:py-20;
 }
 @utility page-heading {
-  @apply border-b border-linea/70 bg-marfil-oscuro/55 py-12 sm:py-18;
+  @apply border-b border-linea/70 bg-marfil-oscuro/40 py-12 sm:py-20;
   & :where(h1) { @apply my-3 text-[clamp(2.8rem,6vw,5.5rem)]; }
   & :where(p:not(.eyebrow)) { @apply max-w-2xl text-tierra; }
 }

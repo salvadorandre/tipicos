@@ -12,7 +12,7 @@ const { image, class: className, priority = false } = Astro.props;
     if (image.dataset.textileImage === 'fallback') return;
     image.dataset.textileImage = 'fallback';
     image.alt = 'Fotografía no disponible; motivo textil decorativo';
-    image.src = '/textil-respaldo.svg';
+    image.src = '/images/textil-respaldo.svg';
   }
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLImageElement>('[data-textile-image]').forEach(image => {

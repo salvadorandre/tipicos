@@ -6,6 +6,7 @@ import WeaveRule from '../components/WeaveRule.astro';
 import TextileImage from '../components/TextileImage.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
 import EditorialIcon from '../components/EditorialIcon.astro';
+import TelarThreeBackground from '../components/TelarThreeBackground.astro';
 import { site } from '../config/site';
 const featured = (await getCollection('products', ({data}) => data.published && data.featured)).sort((a, b) => Number(a.data.reference) - Number(b.data.reference));
 const hero = featured[0];
@@ -15,36 +16,31 @@ const categories = [
   ['Cortes y fajas', 'La caída del corte y el ajuste de la faja'],
   ['Accesorios y perrajes', 'Piezas para acompañar el traje'],
 ];
-const pillars = [
-  { number: '01', title: 'El detalle del tejido', text: 'Mira de cerca la trama y la manera en que el motivo cambia entre el cuello y los bordes.' },
-  { number: '02', title: 'Combinar el color', text: 'Un tono del huipil puede orientar la elección del corte o de la faja sin repetir todo el patrón.' },
-  { number: '03', title: 'Orientación para tu consulta', text: 'Indícanos si buscas una pieza de diario o para una ceremonia, y qué prendas necesitas combinar.' },
-];
 ---
 <BaseLayout title="Inicio" description="Trajes e indumentaria típica en Comitancillo, San Marcos. Conoce Típicos Victoria's.">
-  <section>
-    <div class="container pt-6 pb-10 sm:pt-10 md:py-20 lg:py-24">
-      <div class="flex flex-col gap-5 sm:gap-8 lg:flex-row lg:items-center lg:gap-20">
-        <div class="min-w-0 flex-1">
+  <section class="relative isolate">
+    <TelarThreeBackground />
+    <div class="container pt-8 pb-14 sm:pt-12 md:py-24 lg:py-28">
+      <div class="flex flex-col gap-8 sm:gap-12 lg:flex-row lg:items-center lg:gap-20">
+        <div class="min-w-0 flex-1 lg:pb-20">
           <p class="eyebrow mb-3 sm:mb-6" data-motion-hero>COMITANCILLO · SAN MARCOS · GUATEMALA</p>
-          <h1 class="editorial-heading max-w-2xl max-sm:text-[clamp(2.65rem,11.5vw,3.55rem)]" data-motion-hero>El traje y <em>sus hilos.</em></h1>
+          <h1 class="editorial-heading max-w-2xl max-sm:text-[clamp(2.9rem,12vw,3.75rem)]" data-motion-hero>El traje y <em>sus hilos.</em></h1>
           <div data-motion-hero><p class="mt-3 font-display text-2xl leading-tight italic text-berenjena sm:mt-6 sm:text-3xl">{site.slogan}</p>
           <p class="mt-3 max-w-lg text-sm leading-6 text-tierra sm:mt-6 sm:text-base sm:leading-8">Huipiles, cortes y fajas para componer el traje de diario o de gala.</p></div>
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 sm:mt-9 sm:gap-x-8" data-motion-hero><a class="button max-sm:px-3" href="/catalogo">Ver catálogo <EditorialIcon name="arrow" class="size-4 shrink-0" /></a><a class="text-link inline-flex min-h-11 min-w-11 items-center gap-1.5" href={site.facebook} target="_blank" rel="noopener noreferrer">Consultar por Facebook <EditorialIcon name="external" class="size-4 shrink-0" /></a></div>
         </div>
-        <div class="gallery-frame w-full lg:w-[43%]" data-motion-hero>
+        <div class="w-full sm:ml-auto sm:w-[80%] lg:w-[43%]" data-motion-hero>
           {hero ? <figure><a class="relative block overflow-hidden bg-algodon" href={`/catalogo/${hero.id}`} aria-label={`Ver ${hero.data.name}`}><TextileImage image={hero.data.images[0]} priority class="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out motion-safe:hover:scale-[1.03] motion-reduce:transition-none" />{hero.data.reference && <span class="hang-tag absolute top-3 left-3">Imagen de referencia</span>}</a><figcaption class="pt-4"><p class="font-display text-2xl">{hero.data.name}</p><PhotoCredit credit={hero.data.images[0].credit} /></figcaption></figure> : <div class="flex min-h-[300px] flex-col justify-between bg-berenjena p-8 text-lienzo"><p class="eyebrow !text-lienzo">Típicos Victoria's</p><WeaveRule /><p class="font-display text-4xl italic">Indumentaria de Comitancillo</p></div>}
         </div>
       </div>
     </div>
   </section>
-  <section class="container py-16 md:py-24"><WeaveRule /><p class="eyebrow mt-10 mb-3">DE LA PIEZA AL CONJUNTO</p><h2>Por tipo de prenda</h2>
-    <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories.map(([title, note], index) => <li data-motion-reveal><a class="group block h-full border border-linea bg-marfil/90 p-5 transition-colors duration-500 ease-out hover:border-fucsia/60 hover:bg-telar hover:no-underline sm:p-6 motion-reduce:transition-none" href={`/catalogo?categoria=${encodeURIComponent(title)}`}><svg class:list={['mb-4 size-5', ['text-fucsia', 'text-jade', 'text-ocre', 'text-berenjena'][index]]} viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 1 19 10 10 19 1 10Zm0 5v8m-4-4h8"/></svg><span class="font-display text-3xl leading-none text-berenjena">{title}</span><span class="mt-3 block text-xs text-tierra">{note}</span></a></li>)}</ul>
+  <section class="container py-16 md:py-28"><div class="flex flex-col gap-8 md:flex-row md:gap-20"><div class="md:w-2/5"><p class="eyebrow mb-4">DE LA PIEZA AL CONJUNTO</p><h2>Por tipo de <em>prenda</em></h2><p class="mt-5 max-w-xs text-sm leading-7 text-tierra">Elige la pieza que buscas para ver las referencias disponibles.</p></div>
+    <ul class="flex-1 border-t border-linea">{categories.map(([title, note]) => <li class="border-b border-linea"><a class="group flex min-h-20 items-center justify-between gap-4 py-4 hover:no-underline" href={`/catalogo?categoria=${encodeURIComponent(title)}`}><span><span class="block font-display text-3xl leading-none font-light text-berenjena">{title}</span><span class="mt-2 block text-xs text-tierra">{note}</span></span><EditorialIcon name="arrow" class="size-5 shrink-0 text-fucsia transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" /></a></li>)}</ul></div>
   </section>
   {featured.length > 0 && <section class="container pb-16 md:pb-24"><div class="section-heading"><div><p class="eyebrow mb-3">VITRINA</p><h2>Selección destacada</h2></div><a class="text-link" href="/catalogo">Todas las fichas</a></div><div class="vitrina">{featured.map(product => <ProductCard product={product} />)}</div></section>}
-  <section class="border-y border-linea/70 bg-marfil-oscuro/65 py-16 md:py-24"><div class="container">
+  <section class="bg-telar/75 py-16 md:py-24"><div class="container">
     <WeaveRule />
-    <h2 class="mt-12 max-w-xl text-[clamp(2.8rem,5vw,4.5rem)]">El oficio <em>textil.</em></h2>
-    <div class="mt-12 flex flex-col border-t border-linea md:flex-row">{pillars.map(pillar => <article data-motion-reveal class="flex-1 border-b border-linea py-7 md:border-r md:border-b-0 md:px-7 md:first:pl-0 md:last:border-r-0"><span class="font-display text-3xl italic text-berenjena">{pillar.number}</span><h3 class="mt-5 text-3xl">{pillar.title}</h3><p class="mt-3 max-w-xs text-sm leading-7 text-tierra">{pillar.text}</p></article>)}</div>
+    <div class="mt-12 flex flex-col gap-7 md:flex-row md:items-start md:gap-20"><h2 class="max-w-xl flex-1 text-[clamp(2.8rem,5vw,4.5rem)]">Mirar de cerca <em>el tejido.</em></h2><div class="max-w-lg flex-1 text-sm leading-8 text-tierra"><p>La trama, el bordado y la combinación de colores ayudan a leer cada prenda. Un huipil puede relacionarse con un corte o una faja por un motivo compartido o por el contraste entre sus tonos.</p><a class="text-link mt-6 inline-flex min-h-11 items-center" href="/nosotros">Más sobre la indumentaria</a></div></div>
   </div></section>
 </BaseLayout>
