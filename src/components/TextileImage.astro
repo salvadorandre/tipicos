@@ -1,0 +1,23 @@
+---
+interface Props {
+  image: { src: string; alt: string };
+  class?: string;
+  priority?: boolean;
+}
+const { image, class: className, priority = false } = Astro.props;
+---
+<img src={image.src} alt={image.alt} class={className} width="800" height="1000" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" data-textile-image />
+<script>
+  function fallback(image: HTMLImageElement) {
+    if (image.dataset.textileImage === 'fallback') return;
+    image.dataset.textileImage = 'fallback';
+    image.alt = 'Fotografía no disponible; motivo textil decorativo';
+    image.src = '/textil-respaldo.svg';
+  }
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLImageElement>('[data-textile-image]').forEach(image => {
+      image.addEventListener('error', () => fallback(image), { once: true });
+      if (image.complete && image.naturalWidth === 0) fallback(image);
+    });
+  });
+</script>

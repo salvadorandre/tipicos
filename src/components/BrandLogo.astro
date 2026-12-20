@@ -1,0 +1,24 @@
+---
+import { site } from '../config/site';
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+const logo = site.logo;
+const [width, height] = logo === '/images/logo-victorias-web.png' ? [384, 256] : logo.endsWith('.svg') ? [244, 64] : [];
+---
+<a href="/" class:list={['inline-flex min-w-0 max-w-full items-center hover:no-underline', footer && 'focus-visible:outline-marfil']} aria-label={`${site.logoAlt}, inicio`}>
+  <img data-brand-image src={logo} alt="" width={width} height={height} class:list={['w-auto max-w-full object-contain object-left', footer ? 'h-16 sm:h-20' : 'h-13 sm:h-16']} />
+  <span data-brand-fallback hidden aria-hidden="true" class:list={['font-display text-3xl leading-tight font-semibold', footer ? 'text-marfil' : 'text-berenjena']}>{site.name}</span>
+</a>
+<script>
+  function bindLogos() {
+    document.querySelectorAll<HTMLImageElement>('[data-brand-image]').forEach((image) => {
+      const showFallback = () => {
+        image.hidden = true;
+        image.parentElement?.querySelector<HTMLElement>('[data-brand-fallback]')?.removeAttribute('hidden');
+      };
+      image.addEventListener('error', showFallback, { once: true });
+      if (image.complete && image.naturalWidth === 0) showFallback();
+    });
+  }
+  document.addEventListener('astro:page-load', bindLogos);
+</script>

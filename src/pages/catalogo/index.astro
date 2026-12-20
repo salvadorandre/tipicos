@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EditorialEmpty from '../../components/EditorialEmpty.astro';
+import { getCollection } from 'astro:content';
+const products = await getCollection('products', ({data}) => data.published);
+const categories = [...new Set(products.map(p => p.data.category))].sort();
+const colors = [...new Set(products.flatMap(p => p.data.colors))].sort();
+const sizes = [...new Set(products.flatMap(p => p.data.sizes))].sort();
+const categoryOptions = [...new Set([...categories, 'Trajes completos', 'Huipiles tejidos', 'Cortes y fajas', 'Accesorios y perrajes'])].sort();
+---
+<BaseLayout title="Catálogo" description="Explora el catálogo de Típicos Victoria's.">
+  <section class="page-heading"><div class="container"><p class="eyebrow">INDUMENTARIA GUATEMALTECA</p><h1>Catálogo de trajes y prendas</h1><p>Busca por nombre o distingue una pieza individual de un traje completo.</p></div></section>
+  <section class="container section">
+    {products.length ? <>
+      <form id="filters" class="mb-8 grid grid-cols-1 items-end gap-4 rounded-xl border border-berenjena/15 bg-white/80 p-4 shadow-xs backdrop-blur-xs sm:grid-cols-2 sm:p-5 lg:grid-cols-12" aria-label="Filtrar catálogo">
+        <label class="catalog-field lg:col-span-4">Buscar
+          <span class="relative block">
+            <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-tierra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/></svg>
+            <input class="catalog-control pl-9" name="search" type="search" placeholder="Ej. huipil, corte…" />
+          </span>
+        </label>
+        <label class="catalog-field lg:col-span-3">Categoría<select class="catalog-control" name="category"><option value="">Todas</option>{categoryOptions.map(v => <option value={v}>{v}</option>)}</select></label>
+        <label class="catalog-field lg:col-span-3">Disponibilidad<select class="catalog-control" name="availability"><option value="">Todas</option><option value="available">Disponible</option><option value="unavailable">No disponible</option><option value="unknown">Por confirmar</option><option value="reference">Referencias</option></select></label>
+        <div class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 lg:col-span-2 lg:flex-nowrap lg:gap-x-0">
+          <label class="relative inline-flex min-h-11 cursor-pointer items-center">
+            <input type="checkbox" name="featured" class="peer sr-only" />
+            <span class="inline-flex items-center gap-1 rounded-full border border-linea px-2 py-1.5 text-xs font-bold text-berenjena peer-checked:border-fucsia/45 peer-checked:bg-fucsia/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fucsia"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Destacados</span>
+          </label>
+          <button type="reset" class="min-h-11 cursor-pointer text-tierra hover:text-fucsia" aria-label="Limpiar filtros"><span class="rounded-full px-3 py-1.5 text-xs font-bold lg:px-1.5 xl:px-3">Limpiar</span></button>
+        </div>
+        {colors.length > 0 && <label class="catalog-field lg:col-span-3">Color<select class="catalog-control" name="color"><option value="">Todos</option>{colors.map(v => <option value={v}>{v}</option>)}</select></label>}
+        {sizes.length > 0 && <label class="catalog-field lg:col-span-3">Talla<select class="catalog-control" name="size"><option value="">Todas</option>{sizes.map(v => <option value={v}>{v}</option>)}</select></label>}
+      </form>
+      <p id="filter-status" class="sr-only" role="status"></p>
+      <p id="no-results" class="rounded-xl border border-linea bg-marfil p-6" hidden>No hay prendas en esta selección. Cambia los filtros para ampliar la búsqueda.</p>
+      <div class="vitrina">{products.map(product => <ProductCard product={product} />)}</div>
+      {products.some(p => p.data.reference) && <p class="mt-8 border-t border-linea pt-4 text-xs leading-relaxed text-tierra"><strong>Ref.</strong> indica imágenes e importes ilustrativos. No representan existencias ni precios de venta de Victoria's.</p>}
+    </> : <EditorialEmpty title="Nuestra selección de prendas" description="Consulta por la indumentaria disponible en Típicos Victoria's." />}
+  </section>
+</BaseLayout>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('#filters');
+    if (!form) return;
+    const category = form.querySelector<HTMLSelectElement>('[name="category"]');
+    const initialCategory = new URLSearchParams(location.search).get('categoria');
+    if (category && initialCategory && [...category.options].some(option => option.value === initialCategory)) category.value = initialCategory;
+    form.addEventListener('submit', event => event.preventDefault());
+    const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const update = () => {
+      const data = new FormData(form); let count = 0;
+      document.querySelectorAll<HTMLElement>('[data-product]').forEach(card => {
+        const match = normalize(card.dataset.name || '').includes(normalize(String(data.get('search') || '')))
+          && (!data.get('category') || card.dataset.category === data.get('category'))
+          && (!data.get('availability') || card.dataset.availability === data.get('availability'))
+          && (!data.get('color') || JSON.parse(card.dataset.colors || '[]').includes(data.get('color')))
+          && (!data.get('size') || JSON.parse(card.dataset.sizes || '[]').includes(data.get('size')))
+          && (!data.get('featured') || card.dataset.featured === 'true');
+        card.hidden = !match; if (match) count++;
+      });
+      const empty = document.querySelector<HTMLElement>('#no-results'); if (empty) empty.hidden = count > 0;
+      const status = document.querySelector('#filter-status'); if (status) status.textContent = `${count} ${count === 1 ? 'resultado' : 'resultados'}`;
+    };
+    form.addEventListener('input', update); form.addEventListener('change', update);
+    form.addEventListener('reset', () => setTimeout(update, 0));
+    update();
+  });
+</script>

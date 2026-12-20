@@ -1,0 +1,33 @@
+[
+  {
+    "id": "traje-panajachel", "name": "Traje de Panajachel", "category": "Trajes completos",
+    "description": "Referencia de indumentaria de Panajachel, Sololá. La fotografía permite observar el conjunto en uso.", "price": 1450,
+    "published": true, "featured": true, "reference": true, "collections": ["conjuntos"],
+    "images": [{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Guatemala_traje_tipico.jpg/500px-Guatemala_traje_tipico.jpg","alt":"Traje típico fotografiado en Panajachel","credit":{"author":"Zucyluna","source":"https://commons.wikimedia.org/wiki/File:Guatemala_traje_tipico.jpg","license":"CC BY-SA 4.0","terms":"https://creativecommons.org/licenses/by-sa/4.0/"}}]
+  },
+  {
+    "id": "conjunto-ixil-nebaj", "name": "Conjunto ixil de Nebaj", "category": "Trajes completos",
+    "description": "Conjunto de algodón del siglo XX documentado por el Textile Museum of Canada. La ficha distingue el huipil, la falda, el cinturón y el manto.",
+    "includes": ["Huipil", "Corte", "Faja", "Manto"], "price": 1800,
+    "published": true, "featured": true, "reference": true, "collections": ["conjuntos"],
+    "images": [{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Huipil%2C_skirt%2C_belt_%28c.1950%29%2C_shawl%2C_Ixil_Maya%2C_Nebaj%2C_mid_to_late_20th_century%2C_cotton_-_Textile_Museum_of_Canada_-_DSC01351.JPG/960px-Huipil%2C_skirt%2C_belt_%28c.1950%29%2C_shawl%2C_Ixil_Maya%2C_Nebaj%2C_mid_to_late_20th_century%2C_cotton_-_Textile_Museum_of_Canada_-_DSC01351.JPG","alt":"Conjunto ixil con huipil, corte, faja y manto","credit":{"author":"Daderot","source":"https://commons.wikimedia.org/wiki/File:Huipil,_skirt,_belt_(c.1950),_shawl,_Ixil_Maya,_Nebaj,_mid_to_late_20th_century,_cotton_-_Textile_Museum_of_Canada_-_DSC01351.JPG","license":"CC0 1.0","terms":"https://creativecommons.org/publicdomain/zero/1.0/"}}]
+  },
+  {
+    "id": "huipil-aguas-calientes", "name": "Huipil de San Antonio Aguas Calientes", "category": "Huipiles tejidos",
+    "description": "Huipil de diario de Sacatepéquez. La vista de frente muestra la combinación de tejido y bordado en una misma pieza.", "price": 850,
+    "published": true, "featured": true, "reference": true, "collections": ["tramas"],
+    "images": [{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Huipil_San_Antonio_Aguas_Calientes_Front_weaving_and_stitching_3.JPG/960px-Huipil_San_Antonio_Aguas_Calientes_Front_weaving_and_stitching_3.JPG","alt":"Frente de un huipil tejido y bordado de San Antonio Aguas Calientes","credit":{"author":"Hubertl","source":"https://commons.wikimedia.org/wiki/File:Huipil_San_Antonio_Aguas_Calientes_Front_weaving_and_stitching_3.JPG","license":"CC BY-SA 4.0","terms":"https://creativecommons.org/licenses/by-sa/4.0/"}}]
+  },
+  {
+    "id": "huipil-ceremonial-nebaj", "name": "Huipil ceremonial ixil", "category": "Huipiles tejidos",
+    "description": "Huipil ceremonial de Nebaj, de algodón y seda, fechado hacia la década de 1950 en la ficha de la fotografía.", "price": 1200,
+    "published": true, "reference": true, "collections": ["tramas"],
+    "images": [{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Ceremonial_huipil%2C_Ixil_Maya%2C_Nebaj%2C_c._1950s%2C_cotton_and_silk_-_Textile_Museum_of_Canada_-_DSC01345.JPG/960px-Ceremonial_huipil%2C_Ixil_Maya%2C_Nebaj%2C_c._1950s%2C_cotton_and_silk_-_Textile_Museum_of_Canada_-_DSC01345.JPG","alt":"Huipil ceremonial ixil expuesto en el Textile Museum of Canada","credit":{"author":"Daderot","source":"https://commons.wikimedia.org/wiki/File:Ceremonial_huipil,_Ixil_Maya,_Nebaj,_c._1950s,_cotton_and_silk_-_Textile_Museum_of_Canada_-_DSC01345.JPG","license":"CC0 1.0","terms":"https://creativecommons.org/publicdomain/zero/1.0/"}}]
+  },
+  {
+    "id": "tela-corte-salcaja", "name": "Tela para corte de Salcajá", "category": "Cortes y fajas",
+    "description": "Tela maya para confeccionar un corte, documentada en Salcajá, Quetzaltenango. La fotografía muestra el tejido, no una falda terminada.", "price": 620,
+    "published": true, "featured": true, "reference": true, "collections": ["tramas"],
+    "images": [{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Maya_textile_04.JPG/960px-Maya_textile_04.JPG","alt":"Detalle de tela maya para corte adquirida en Salcajá","credit":{"author":"Simon Burchell","source":"https://commons.wikimedia.org/wiki/File:Maya_textile_04.JPG","license":"CC BY-SA 4.0","terms":"https://creativecommons.org/licenses/by-sa/4.0/"}}]
+  }
+]

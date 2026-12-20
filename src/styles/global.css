@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-marfil: #faf7f2;
+  --color-telar: #f2eae0;
+  --color-carbon: #1c1917;
+  --color-berenjena: #4a153b;
+  --color-fucsia: #c2185b;
+  --color-jade: #1b6b5a;
+  --color-ocre: #d98a2b;
+  --color-tierra: #665c55;
+  --color-linea: #d8c9bd;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", sans-serif;
+  --animate-menu-enter: menu-enter .2s ease-out;
+  @keyframes menu-enter {
+    from { opacity: 0; translate: 0 -.4rem; }
+  }
+}
+
+@theme inline {
+  --color-lienzo: var(--color-marfil);
+  --color-algodon: var(--color-telar);
+  --color-marfil-oscuro: var(--color-telar);
+  --color-victoria: var(--color-fucsia);
+}
+
+@utility bg-patron-tipico {
+  background-color: var(--color-marfil);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%234a153b' opacity='.045'%3E%3Cpath d='M36 8h4v6h6v6h6v6h6v6h6v8h-6v6h-6v6h-6v6h-6v6h-8v-6h-6v-6h-6v-6h-6v-6H8v-8h6v-6h6v-6h6v-6h6V8zM36 24v24M24 36h24M0 5l5 5 5-5m52 62 5-5 5 5M1 0v72M71 0v72'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@utility marco-editorial {
+  @apply mx-auto w-[calc(100%-2rem)] max-w-[1240px] sm:w-[calc(100%-3rem)];
+}
+@utility tipografia-editorial {
+  @apply font-sans leading-relaxed text-carbon;
+  & :where(h1,h2,h3) { @apply font-display font-medium leading-[1.08] tracking-tight; }
+  & :where(h1) { @apply text-[clamp(2.8rem,6vw,6rem)]; }
+  & :where(h2) { @apply text-[clamp(2rem,4vw,3.6rem)]; }
+  & :where(h3) { @apply text-2xl; }
+  & :where(em) { @apply text-berenjena; }
+  & :where(a:hover) { @apply underline; }
+  & :where(:focus-visible) { @apply outline-2 outline-offset-4 outline-fucsia; }
+  /* Routes inherited from the original layout keep the same responsive gutters. */
+  & .container { @apply mx-auto w-[calc(100%-2rem)] max-w-[1240px] sm:w-[calc(100%-3rem)]; }
+}
+@utility editorial-heading {
+  @apply font-display text-[clamp(3.45rem,8vw,7.75rem)] leading-[.93] font-medium tracking-tight;
+}
+@utility eyebrow {
+  @apply text-[.67rem] font-bold tracking-[.22em] text-berenjena uppercase;
+}
+@utility button {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-berenjena bg-berenjena px-5 py-3 text-center text-sm font-bold text-marfil transition-colors duration-300 ease-out hover:border-fucsia hover:bg-fucsia hover:no-underline motion-reduce:transition-none;
+}
+@utility text-link {
+  @apply cursor-pointer text-sm font-bold text-berenjena underline decoration-fucsia/35 underline-offset-4 hover:text-fucsia;
+}
+@utility section {
+  @apply py-12 md:py-20;
+}
+@utility page-heading {
+  @apply border-b border-linea/70 bg-marfil-oscuro/55 py-12 sm:py-18;
+  & :where(h1) { @apply my-3 text-[clamp(2.8rem,6vw,5.5rem)]; }
+  & :where(p:not(.eyebrow)) { @apply max-w-2xl text-tierra; }
+}
+@utility section-heading {
+  @apply mb-7 flex flex-wrap items-end justify-between gap-4;
+}
+@utility vitrina {
+  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3;
+}
+@utility gallery-frame {
+  @apply relative border border-berenjena/25 bg-marfil/90 p-2.5 sm:p-4;
+  &::before, &::after {
+    @apply pointer-events-none absolute z-10 size-6 border-fucsia/55 content-[''];
+  }
+  &::before { @apply -top-1 -left-1 border-t border-l; }
+  &::after { @apply -right-1 -bottom-1 border-r border-b; }
+}
+@utility hang-tag {
+  @apply inline-block max-w-[calc(100%-1rem)] border-l-2 border-fucsia bg-marfil px-2 py-1 text-[.65rem] leading-snug font-bold text-berenjena;
+}
+@utility catalog-field {
+  @apply grid min-w-0 gap-1.5 text-xs font-bold text-berenjena;
+}
+@utility catalog-control {
+  @apply h-11 w-full min-w-0 rounded-lg border border-stone-300 bg-marfil/60 px-3 text-sm font-medium text-carbon outline-none transition-colors focus:border-fucsia focus:ring-2 focus:ring-fucsia/15 motion-reduce:transition-none;
+}
+@utility detail {
+  @apply mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16;
+  & :where(h1) { @apply text-[clamp(2.7rem,5vw,4.75rem)]; }
+  & :where(p:not(.eyebrow)) { @apply my-3 text-tierra; }
+  & :where(.price) { @apply font-bold; }
+}
+@utility gallery {
+  @apply grid content-start gap-6;
+}

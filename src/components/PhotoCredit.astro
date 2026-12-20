@@ -1,0 +1,5 @@
+---
+interface Props { credit?: { author: string; source: string; license: string; terms: string } }
+const { credit } = Astro.props;
+---
+{credit && <small class="block text-xs leading-5 text-tierra">Foto: <a class="underline" href={credit.source}>{credit.author} / Wikimedia Commons</a> · <a class="underline" href={credit.terms}>{credit.license}</a> · Encuadre adaptado</small>}

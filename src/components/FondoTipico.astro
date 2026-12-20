@@ -1,0 +1,6 @@
+---
+import GuardaTextil from './GuardaTextil.astro';
+---
+<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-112 select-none overflow-hidden" aria-hidden="true">
+  {['left-0', 'right-0'].map(side => <div data-textile-parallax class:list={['absolute top-5', side]}><GuardaTextil variant="lateral" /></div>)}
+</div>

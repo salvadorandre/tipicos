@@ -1,0 +1,16 @@
+---
+interface Props { variant?: 'horizontal' | 'lateral' }
+const { variant = 'horizontal' } = Astro.props;
+const lateral = variant === 'lateral';
+const cells = lateral ? [0, 48, 96, 144, 192, 240, 288, 336] : [0, 48, 96];
+---
+<div class:list={[lateral ? 'h-96 w-7 opacity-[.09] sm:w-12 lg:w-20' : 'flex items-center gap-3 before:h-px before:flex-1 before:bg-berenjena/15 after:h-px after:flex-1 after:bg-berenjena/15']} aria-hidden="true">
+  <svg class:list={[lateral ? 'size-full' : 'h-5 w-28 shrink-0 opacity-55']} viewBox={lateral ? '0 0 48 384' : '0 0 144 48'} fill="none" preserveAspectRatio={lateral ? 'none' : 'xMidYMid meet'} focusable="false">
+    {cells.map(offset => <g transform={lateral ? `translate(0 ${offset})` : `translate(${offset} 0)`}>
+      <path class="stroke-berenjena" d="M2 0v48m44-48v48"/>
+      <path class="stroke-fucsia" d="M20 3h8v5h5v5h5v5h5v12h-5v5h-5v5h-5v5h-8v-5h-5v-5h-5v-5H5V18h5v-5h5V8h5Z"/>
+      <path class="stroke-jade" d="m24 13 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+      <path class="stroke-ocre" d="m2 9 4 4-4 4m44 14-4 4 4 4"/>
+    </g>)}
+  </svg>
+</div>

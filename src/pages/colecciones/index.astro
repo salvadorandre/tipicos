@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import EditorialEmpty from '../../components/EditorialEmpty.astro';
+import TextileImage from '../../components/TextileImage.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+const products = await getCollection('products', ({data}) => data.published);
+const collections = await getCollection('collections', ({data, id}) => data.published && products.some(p => p.data.collections.some(c => c.id === id)));
+---
+<BaseLayout title="Colecciones" description="Selecciones de indumentaria y referencias textiles de Típicos Victoria's.">
+  <section class="page-heading"><div class="container"><p class="eyebrow">CUADERNO TEXTIL</p><h1>Colecciones</h1><p>Del traje reunido a las tramas que componen cada pieza.</p></div></section>
+  <section class="container section">
+    {collections.length ? <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      {collections.map(c => <article class="min-w-0 border border-linea bg-lienzo p-4 sm:p-6">
+        <a href={`/colecciones/${c.id}`} class="relative block overflow-hidden bg-algodon" aria-label={`Ver ${c.data.title}`}><TextileImage image={c.data.cover} class="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03] motion-reduce:transition-none" />{c.data.reference && <span class="hang-tag absolute top-3 left-3">Imagen de referencia</span>}</a>
+        <h2 class="mt-5"><a href={`/colecciones/${c.id}`}>{c.data.title}</a></h2><p class="my-3 text-sm">{c.data.description}</p><PhotoCredit credit={c.data.cover.credit} />
+      </article>)}
+    </div> : <EditorialEmpty title="Cuaderno de temporada" description="Consulta en Facebook por las selecciones de prendas de Victoria's." />}
+  </section>
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import { site } from '../config/site';
+import WeaveRule from './WeaveRule.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<div class="mx-auto max-w-4xl border border-linea bg-marfil/90 px-6 py-14 text-center sm:px-12 sm:py-20">
+  <div class="mx-auto max-w-36"><WeaveRule /></div>
+  <p class="eyebrow mt-8">TÍPICOS VICTORIA'S · COMITANCILLO</p>
+  <h2 class="mt-5 font-display text-[clamp(2.8rem,6vw,4.75rem)] leading-[1.05]">{title}</h2>
+  <p class="mx-auto mt-5 max-w-md text-sm leading-7 text-tierra">{description}</p>
+  <a class="button mt-8" href={site.facebook} target="_blank" rel="noopener noreferrer">Consultar en Facebook <span aria-hidden="true">↗</span></a>
+</div>

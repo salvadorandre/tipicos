@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import TextileImage from '../../components/TextileImage.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import { formatQuetzales } from '../../utils/price';
+import { site, whatsappUrl } from '../../config/site';
+export async function getStaticPaths() {
+  return (await getCollection('products', ({data}) => data.published)).map(product => ({params:{slug:product.id}, props:{product}}));
+}
+const { product } = Astro.props;
+const p = product.data;
+const related = (await getCollection('products', ({data, id}) => data.published && data.category === p.category && id !== product.id)).slice(0, 4);
+const productUrl = Astro.site ? new URL(`/catalogo/${product.id}`, Astro.site).href : '';
+const message = p.reference
+  ? `Hola, vi «${p.name}» como referencia. ¿Qué prendas similares ofrece Típicos Victoria's?`
+  : `Hola, me interesa «${p.name}». ¿Podrían confirmarme el precio y la disponibilidad?`;
+const whatsapp = whatsappUrl(productUrl ? `${message} ${productUrl}` : message);
+---
+<BaseLayout title={p.name} description={p.description}>
+  <section class="container section"><a class="text-link" href="/catalogo">← Volver al catálogo</a><div class="detail">
+    <div class="gallery">{p.images.map((image, i) => <figure><TextileImage image={image} priority={i === 0} class="aspect-[4/5] w-full object-cover" /><figcaption class="mt-2"><PhotoCredit credit={image.credit} /></figcaption></figure>)}</div>
+    <div class="min-w-0">{p.reference && <span class="hang-tag mb-4">Imagen de referencia</span>}<p class="eyebrow">{p.category}</p><h1>{p.name}</h1>
+    {p.price !== undefined && <p class="price text-2xl">{formatQuetzales(p.price)}</p>}
+    {p.reference ? <p>Referencia documental{p.price !== undefined ? ' con importe ilustrativo' : ''} · no está a la venta.</p> : p.price === undefined && <p class="price">Precio por confirmar</p>}
+    <p>{p.description}</p>
+    {p.includes.length > 0 && <div class="mt-6 border-t border-linea pt-5"><h2 class="text-xl">Piezas del conjunto</h2><ul class="mt-3 list-disc pl-5 text-tierra">{p.includes.map(item => <li>{item}</li>)}</ul></div>}
+    {p.colors.length > 0 && <p><strong>Colores:</strong> {p.colors.join(', ')}</p>}{p.sizes.length > 0 && <p><strong>Tallas:</strong> {p.sizes.join(', ')}</p>}{p.available !== undefined && <p>{p.available ? 'Disponible' : 'Consultar disponibilidad'}</p>}
+    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer">{p.reference ? 'Preguntar por prendas similares' : 'Consultar por WhatsApp'} <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href={site.phoneHref}>Llamar al {site.phone}</a>
+      <a class="text-link" href="/contacto">Más canales de atención</a>
+    </div></div>
+  </div></section>
+  {related.length > 0 && <section class="container section"><h2 class="mb-6">Otras piezas de esta categoría</h2><div class="vitrina">{related.map(item => <ProductCard product={item} />)}</div></section>}
+</BaseLayout>

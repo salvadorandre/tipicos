@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import { site, whatsappUrl } from '../config/site';
+const whatsapp = whatsappUrl('Hola, quisiera información sobre sus trajes e indumentaria típica.');
+---
+<BaseLayout title="Contacto" description="Consulta por trajes e indumentaria típica con Típicos Victoria's en Comitancillo, San Marcos.">
+  <section class="page-heading"><div class="container"><p class="eyebrow">ATENCIÓN EN COMITANCILLO</p><h1>Consultas sobre trajes y pedidos</h1><p>Habla directamente con Típicos Victoria's antes de elegir una pieza.</p></div></section>
+  <section class="container section">
+    <div class="flex flex-col gap-10 lg:flex-row lg:gap-16">
+      <div class="flex-1"><h2 class="mb-5 max-w-lg">Qué incluir en tu mensaje</h2><ul class="max-w-lg list-disc space-y-3 pl-5 text-tierra"><li>El nombre de la prenda o una fotografía que nos ayude a reconocerla.</li><li>La talla o las medidas que necesitas y los colores que prefieres.</li><li>Si buscas un traje completo, qué piezas te interesan.</li></ul>
+        <div class="mt-8"><a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a></div>
+      </div>
+      <div class="w-full min-w-0 border border-linea bg-marfil/90 p-6 sm:p-10 lg:w-[44%]">
+        <p class="eyebrow mb-3">TÍPICOS VICTORIA'S</p><h2 class="mb-7 text-3xl">Información de contacto</h2>
+        <dl>
+          <div class="border-t border-linea py-5"><dt class="eyebrow mb-2">UBICACIÓN</dt><dd class="font-display text-2xl">{site.location}</dd>{site.address && <dd class="mt-2 text-sm">{site.address}</dd>}</div>
+          {site.hours && <div class="border-t border-linea py-5"><dt class="eyebrow mb-2">HORARIO</dt><dd>{site.hours}</dd></div>}
+        </dl>
+        <div class="border-t border-linea pt-4"><ContactChannels /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

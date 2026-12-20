@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({data}) => data.published);
+  return (await getCollection('collections', ({data, id}) => data.published && products.some(p => p.data.collections.some(c => c.id === id)))).map(collection => ({params:{slug:collection.id}, props:{collection}}));
+}
+const { collection } = Astro.props;
+const products = await getCollection('products', ({data}) => data.published && data.collections.some(c => c.id === collection.id));
+---
+<BaseLayout title={collection.data.title} description={collection.data.description}><section class="page-heading"><div class="container"><a class="text-link" href="/colecciones">← Colecciones</a><h1>{collection.data.title}</h1><p>{collection.data.description}</p>{collection.data.reference && <p class="mt-4 text-sm">Selección documental: las prendas ilustradas no están a la venta.</p>}</div></section><section class="container section"><div class="vitrina">{products.map(product => <ProductCard product={product} />)}</div></section></BaseLayout>
