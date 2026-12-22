@@ -1,0 +1,19 @@
+---
+import { site } from '../config/site';
+---
+<dialog id="quick-view" data-whatsapp={site.whatsapp} aria-labelledby="quick-view-title" class="quick-view fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-3xl border-0 border-t border-berenjena/15 bg-marfil p-0 text-carbon shadow-2xl backdrop:bg-berenjena/50 md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:max-w-lg md:rounded-none md:border-t-0 md:border-l">
+  <div class="p-5 sm:p-7">
+    <div class="flex items-center justify-between gap-3"><p class="eyebrow">Vista rápida</p><button type="button" data-quick-close class="min-h-11 min-w-11 rounded-full border border-linea text-xl text-berenjena" aria-label="Cerrar vista rápida">×</button></div>
+    <div class="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 sm:gap-6">
+      <figure><img data-quick-image class="aspect-[3/4] w-full rounded-xl bg-telar object-cover" width="400" height="533" alt="" /><figcaption data-quick-credit class="mt-2 text-xs leading-5 text-tierra"></figcaption></figure>
+      <div class="min-w-0">
+        <p data-quick-reference class="text-xs font-bold text-berenjena" hidden>Imagen de referencia · No está a la venta</p>
+        <h2 id="quick-view-title" class="mt-2 font-display text-3xl leading-tight"></h2>
+        <p data-quick-price class="mt-3 text-sm font-bold"></p>
+        <p data-quick-sizes class="mt-3 text-xs text-tierra"></p>
+        <details data-quick-pieces class="mt-4 border-t border-linea" hidden><summary class="flex min-h-11 cursor-pointer items-center text-sm font-bold text-berenjena">Piezas del conjunto</summary><ul class="list-disc space-y-1 pl-5 pb-3 text-sm text-tierra"></ul></details>
+      </div>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3"><a data-quick-whatsapp class="button rounded-full" target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp</a><a data-quick-detail class="text-link">Ver ficha completa</a></div>
+  </div>
+</dialog>

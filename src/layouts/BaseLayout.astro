@@ -5,6 +5,7 @@ import FondoTipico from '../components/FondoTipico.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu.astro';
+import QuickView from '../components/QuickView.astro';
 import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -32,9 +33,10 @@ const isActive = (href: string) => href === path || (href !== '/' && path.starts
     <MobileMenu path={path} />
   </div></header>
   <main id="contenido" class="relative isolate scroll-mt-24" tabindex="-1"><FondoTipico /><slot /></main>
-  <Footer />
+  <Footer /><QuickView />
 </body>
 </html>
 <script>
   import '../scripts/editorial-motion';
+  import '../scripts/quick-view';
 </script>

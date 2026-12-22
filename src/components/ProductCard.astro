@@ -3,28 +3,22 @@ import type { CollectionEntry } from 'astro:content';
 import TextileImage from './TextileImage.astro';
 import PhotoCredit from './PhotoCredit.astro';
 import EditorialIcon from './EditorialIcon.astro';
+import QuickViewButton from './QuickViewButton.astro';
 import { formatQuetzales } from '../utils/price';
 interface Props { product: CollectionEntry<'products'> }
 const { product } = Astro.props;
 const p = product.data;
 ---
 <article class="group relative min-w-0 wrap-anywhere" data-product data-name={p.name} data-category={p.category} data-colors={JSON.stringify(p.colors)} data-sizes={JSON.stringify(p.sizes)} data-featured={String(p.featured)} data-availability={p.reference ? 'reference' : p.available === undefined ? 'unknown' : p.available ? 'available' : 'unavailable'}>
-  <a href={`/catalogo/${product.id}`} class="relative block aspect-[4/5] overflow-hidden bg-telar" aria-label={`Ver ${p.name}`}>
-    <TextileImage image={p.images[0]} class="h-full w-full object-cover transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 motion-safe:group-active:scale-105 motion-reduce:transition-none" />
+  <a href={`/catalogo/${product.id}`} class="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-telar" aria-label={`Ver ${p.name}`}>
+    <TextileImage image={p.images[0]} class="h-full w-full object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 motion-safe:group-active:scale-105 motion-reduce:transition-none" />
     {p.reference && <span class="absolute top-3 left-3 rounded-full border border-berenjena/15 bg-marfil/95 px-2 py-1 text-[10px] font-bold text-berenjena" title="Imagen de referencia">Ref.</span>}
   </a>
-  <div class="flex flex-col gap-2 pt-5 pb-3">
-    <p class="text-[11px] font-semibold tracking-wide text-tierra">{p.category}</p>
-    <h3 class="font-display text-3xl leading-tight font-light">{p.name}</h3>
-    {p.includes.length > 0 && <ul class="flex flex-wrap gap-1.5" aria-label="Piezas del conjunto">{p.includes.map(piece => <li class="rounded-full border border-linea bg-telar/50 px-2 py-0.5 text-[11px] text-berenjena">{piece}</li>)}</ul>}
-    {p.sizes.length > 0 && <p class="text-xs text-tierra">Tallas: {p.sizes.join(' · ')}</p>}
-    <div class="mt-2 flex flex-wrap items-end justify-between gap-2 border-t border-linea pt-3">
-      <div>
-        {p.price !== undefined && <p class="text-lg leading-tight font-extrabold text-berenjena">{formatQuetzales(p.price)}</p>}
-        <p class="text-xs text-tierra">{p.reference ? (p.price === undefined ? 'Referencia · no está a la venta' : 'Importe ilustrativo · no está a la venta') : p.price === undefined ? 'Precio por confirmar' : p.available === undefined ? 'Disponibilidad por confirmar' : p.available ? 'Disponible' : 'No disponible'}</p>
-      </div>
-      <a class="text-link inline-flex min-h-11 min-w-11 items-center gap-1.5 text-xs" href={`/catalogo/${product.id}`} aria-label={`Detalle: ${p.name}`}>Detalle <EditorialIcon name="arrow" class="size-4 shrink-0" /></a>
-    </div>
+  <QuickViewButton product={product} class="absolute top-3 right-3 z-10" />
+  <div class="pt-3 pb-3">
+    <div class="flex items-start justify-between gap-3"><div class="min-w-0"><h3 class="font-display text-3xl leading-tight font-light">{p.name}</h3>{p.includes.length > 0 && <p class="mt-1 text-xs text-tierra">{p.includes.join(' · ')}</p>}{p.sizes.length > 0 && <p class="mt-1 text-xs text-tierra">Tallas: {p.sizes.join(' · ')}</p>}</div>
+    <div class="shrink-0 text-right">{p.price !== undefined && <p class="text-sm font-bold text-berenjena">{formatQuetzales(p.price)}</p>}<a class="text-link inline-flex min-h-11 min-w-11 items-center justify-end gap-1 text-xs" href={`/catalogo/${product.id}`} aria-label={`Detalle: ${p.name}`}><EditorialIcon name="arrow" class="size-4 shrink-0" /></a></div></div>
+    <p class="text-xs text-tierra">{p.reference ? (p.price === undefined ? 'Referencia · no está a la venta' : 'Importe ilustrativo · no está a la venta') : p.price === undefined ? 'Precio por confirmar' : p.available === undefined ? 'Disponibilidad por confirmar' : p.available ? 'Disponible' : 'No disponible'}</p>
     {p.images[0].credit && <PhotoCredit credit={p.images[0].credit} />}
   </div>
 </article>

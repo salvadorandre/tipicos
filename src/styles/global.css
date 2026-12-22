@@ -112,3 +112,12 @@
 @utility gallery {
   @apply grid content-start gap-6;
 }
+
+.quick-view::backdrop { backdrop-filter: blur(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .quick-view[open] { animation: sheet-enter .3s ease-out; }
+  .marquee-track { animation: marquee 28s linear infinite; }
+  .marquee-track:hover { animation-play-state: paused; }
+}
+@keyframes sheet-enter { from { opacity: 0; transform: translateY(24px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }

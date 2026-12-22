@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { product: CollectionEntry<'products'>; class?: string; image?: boolean }
+const { product, class: className = '', image = false } = Astro.props;
+const p = product.data;
+const payload = JSON.stringify({ name: p.name, image: p.images[0], includes: p.includes, sizes: p.sizes, price: p.price, reference: p.reference, slug: product.id });
+---
+<button type="button" data-quick-view={payload} class:list={[image ? 'block min-h-11 min-w-11 cursor-pointer overflow-hidden bg-telar' : 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-berenjena/30 bg-marfil px-4 py-2 text-xs font-bold text-berenjena transition-colors hover:bg-telar', className]} aria-label={`Vista rápida: ${p.name}`} aria-haspopup="dialog"><slot>Vista rápida</slot></button>

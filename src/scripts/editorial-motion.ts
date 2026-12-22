@@ -41,6 +41,13 @@ function playMotion() {
     const stop = scroll(effect, { target: node.parentElement ?? node, offset: ['start start', 'end start'] });
     cleanup.add(() => { stop(); effect.cancel(); });
   });
+  document.querySelectorAll<HTMLElement>('[data-hero-parallax]').forEach(node => {
+    const target = node.closest('section');
+    if (!target) return;
+    const effect = animate(node, { y: [0, -15] }, { ease: 'linear' });
+    const stop = scroll(effect, { target, offset: ['start start', 'end start'] });
+    cleanup.add(() => { stop(); effect.cancel(); });
+  });
 }
 
 document.addEventListener('astro:page-load', playMotion);
